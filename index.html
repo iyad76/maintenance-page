@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Website Under Maintenance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #202124;
+            padding: 25px;
+        }
+
+        .maintenance {
+            width: 100%;
+            max-width: 650px;
+            animation: fadeIn 1s ease;
+        }
+
+        .maintenance img {
+            width: 100%;
+            max-width: 390px;
+            height: auto;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: #171717;
+            margin-bottom: 18px;
+        }
+
+        .message {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #777;
+            font-weight: 400;
+            margin-bottom: 32px;
+        }
+
+        .timer-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+            letter-spacing: 0.5px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            direction: ltr;
+        }
+
+        .time-box {
+            background: #f7f8fa;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            padding: 18px 22px;
+            min-width: 100px;
+        }
+
+        .time-box span {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 34px;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .time-box small {
+            display: block;
+            margin-top: 5px;
+            font-size: 12px;
+            color: #999;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer {
+            margin-top: 38px;
+            font-size: 13px;
+            color: #aaa;
+            letter-spacing: 0.3px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 29px;
+            }
+
+            .message {
+                font-size: 14px;
+            }
+
+            .maintenance img {
+                max-width: 300px;
+            }
+
+            .time-box {
+                min-width: 75px;
+                padding: 14px 10px;
+            }
+
+            .time-box span {
+                font-size: 27px;
+            }
+
+            .countdown {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="maintenance">
+
+        <img src="gate.png" alt="Website Maintenance">
+
+        <h1>We'll Be Back Soon!</h1>
+
+        <p class="message">
+            We sincerely apologize for the inconvenience.<br>
+            Our website is currently undergoing scheduled maintenance
+            to serve you better.<br>
+            We'll be back online within one hour.<br>
+            Thank you for your patience and understanding.
+        </p>
+
+        <p class="timer-title">Estimated Time Remaining</p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <span id="hours">01</span>
+                <small>Hours</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>Minutes</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>Seconds</small>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Thank you for choosing us.
+        </div>
+
+    </div>
+
+    <script>
+        let endTime = Date.now() + (60 * 60 * 1000);
+
+        function updateCountdown() {
+            let remaining = Math.max(0, endTime - Date.now());
+
+            let hours = Math.floor(remaining / 3600000);
+            let minutes = Math.floor((remaining % 3600000) / 60000);
+            let seconds = Math.floor((remaining % 60000) / 1000);
+
+            document.getElementById("hours").textContent =
+                String(hours).padStart(2, "0");
+
+            document.getElementById("minutes").textContent =
+                String(minutes).padStart(2, "0");
+
+            document.getElementById("seconds").textContent =
+                String(seconds).padStart(2, "0");
+
+            if (remaining <= 0) {
+                clearInterval(timer);
+
+                document.querySelector(".timer-title").textContent =
+                    "We hope to see you again soon!";
+            }
+        }
+
+        updateCountdown();
+        let timer = setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
